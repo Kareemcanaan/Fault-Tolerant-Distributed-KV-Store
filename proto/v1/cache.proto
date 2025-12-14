@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package v1.cache;
+
+import "google/protobuf/empty.proto";
+
+option go_package = "github.com/marvinlanhenke/go-distributed-cache/internal/pb";
+
+message SetRequest {
+    string key = 1;
+    string value = 2;
+    string source_node = 3;
+}
+
+message GetRequest {
+    string key = 1;
+    string source_node = 2;
+}
+
+message GetResponse {
+    string value = 1;
+    uint32 version = 2;
+}
+
+service CacheService {
+    rpc Set(SetRequest) returns (google.protobuf.Empty) {}
+    rpc Get(GetRequest) returns (GetResponse) {}
+}
